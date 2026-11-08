@@ -456,7 +456,7 @@
     <button class="dropdown-item" onclick="executeAction('pending')">Mark payment pending / Deactivate</button>
     <div style="height:1px; background:#334155; margin:6px 0;"></div>
     <button class="dropdown-item" onclick="executeAction('pro')">Set Pro ($50)</button>
-    <button class="dropdown-item" onclick="executeAction('bronze')">Set Bronze ($100)</button>
+    <button class="dropdown-item" onclick="executeAction('bronze')">Set Bronze ($30)</button>
     <button class="dropdown-item" onclick="executeAction('platinum')">Set Platinum ($250)</button>
   </div>
 
@@ -481,7 +481,7 @@
       let proCount = 0, bronzeCount = 0, platinumCount = 0;
       let activeCount = 0, pendingCount = 0, totalAccounts = 0, monthlyTotal = 0;
 
-      const prices = { pro: 50, bronze: 100, platinum: 250 };
+      const prices = { pro: 50, bronze: 30, platinum: 250 };
 
       Object.keys(users).forEach(uid => {
         const u = users[uid];

@@ -484,7 +484,7 @@
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
                 </div>
               </div>
-              <div class="plan-price text-3xl font-bold">$250 <span class="text-xs font-normal text-slate-400">/month</span></div>
+              <div class="plan-price text-3xl font-bold">$100 <span class="text-xs font-normal text-slate-400">/month</span></div>
               <p class="plan-desc text-xs text-slate-400">For traders who want unlimited accounts under the bot.</p>
 
               <ul class="text-xs space-y-2.5 pt-1">
@@ -570,7 +570,7 @@
               </div>
 
               <button id="plan-checkout-btn" onclick="submitSubscriptionRequest()" class="w-full py-3 px-4 rounded-full bg-sky-600 hover:bg-sky-500 text-white text-xs font-medium transition shadow-sm mt-2">
-                Submit Payment for Bronze — $100
+                Submit Payment for Bronze — $30
               </button>
               
               <br>
@@ -725,7 +725,7 @@
 
       if (planKey === 'pro') btn.innerText = 'Submit Payment for Pro — $50';
       if (planKey === 'bronze') btn.innerText = 'Submit Payment for Bronze — $30';
-      if (planKey === 'platinum') btn.innerText = 'Submit Payment for Platinum — $250';
+      if (planKey === 'platinum') btn.innerText = 'Submit Payment for Platinum — $100';
     }
 
     function togglePayMethodInput() {
@@ -946,8 +946,8 @@
           document.getElementById('acc-email').value = user.email || "";
           document.getElementById('acc-notes').value = data.notes || "";
 
-          const prices = { pro: '$50 per month', bronze: '$100 per month', platinum: '$250 per month' };
-          document.getElementById('card-plan-price').innerText = prices[currentUserPlan] || '$100 per month';
+          const prices = { pro: '$50 per month', bronze: '$30 per month', platinum: '$100 per month' };
+          document.getElementById('card-plan-price').innerText = prices[currentUserPlan] || '$30 per month';
 
           const statusElem = document.getElementById('display-user-status');
           const alertBox = document.getElementById('payment-pending-alert');
@@ -1085,13 +1085,13 @@
         return;
       }
 
-      const prices = { pro: 50, bronze: 100, platinum: 250 };
+      const prices = { pro: 50, bronze: 30, platinum: 100 };
 
       container.innerHTML = '';
       keys.forEach(k => {
         const p = payments[k];
         const displayPlan = p.plan || userCurrentPlan || 'bronze';
-        const displayAmount = p.amount || prices[displayPlan.toLowerCase()] || 100;
+        const displayAmount = p.amount || prices[displayPlan.toLowerCase()] || 30;
 
         const row = document.createElement('div');
         row.className = "flex items-center justify-between border-b border-slate-800 pb-2 mb-2 last:border-0 last:pb-0 last:mb-0";

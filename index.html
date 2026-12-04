@@ -332,7 +332,7 @@
             <div class="glass-card p-5">
               <div class="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2">CURRENT PLAN</div>
               <div class="text-2xl text-white font-semibold" id="card-plan-name">Bronze</div>
-              <div class="text-xs text-slate-400 mt-1" id="card-plan-price">$100 per month</div>
+              <div class="text-xs text-slate-400 mt-1" id="card-plan-price">$30 per month</div>
             </div>
 
             <div class="glass-card p-5">
@@ -439,7 +439,7 @@
                 </div>
               </div>
               <div class="plan-price text-3xl font-bold">$50 <span class="text-xs font-normal text-slate-400">/month</span></div>
-              <p class="plan-desc text-xs text-slate-400">Start running the XAUUSD bot on 1 broker account.</p>
+              <p class="plan-desc text-xs text-slate-400">Start running the XAUUSD bot on 3 broker account.</p>
               
               <ul class="text-xs space-y-2.5 pt-1">
                 <li class="flex items-center gap-2.5">
@@ -462,7 +462,7 @@
                 </div>
               </div>
               <div class="plan-price text-3xl font-bold">$30 <span class="text-xs font-normal text-slate-400">/month</span></div>
-              <p class="plan-desc text-xs text-slate-400">Ideal for managing up to 3 client accounts under one setup.</p>
+              <p class="plan-desc text-xs text-slate-400">Ideal for managing up to 1 client accounts under one setup.</p>
 
               <ul class="text-xs space-y-2.5 pt-1">
                 <li class="flex items-center gap-2.5">
@@ -752,8 +752,8 @@
 
     function submitSubscriptionRequest() {
       if (!currentUid) return;
-      const prices = { pro: 50, bronze: 30, platinum: 250 };
-      const amount = prices[currentUserPlan] || 100;
+      const prices = { pro: 50, bronze: 30, platinum: 100 };
+      const amount = prices[currentUserPlan] || 30;
 
       const method = document.getElementById('pay-method-select').value;
       const sender = document.getElementById('pay-sender-identifier').value.trim();
@@ -819,7 +819,8 @@
     function openAddAccountModal() {
       const accountIds = Object.keys(currentAccounts);
       let limit = 1;
-      if (currentUserPlan === 'bronze') limit = 3;
+      if (currentUserPlan === 'bronze') limit = 1;
+      if (currentUserPlan === 'pro') limit = 3;
       if (currentUserPlan === 'platinum') limit = 999999;
 
       if (accountIds.length >= limit) {
